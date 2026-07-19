@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[Your Name] — Will You Marry Me?</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card: rgba(255,255,255,.08);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.75);
+      --accent:#ff4d6d;
+      --accent2:#7c5cff;
+      --line: rgba(255,255,255,.15);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --good:#2ee59d;
+      --bad:#ff4d6d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(255,77,109,.25), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(124,92,255,.25), transparent 55%),
+        radial-gradient(900px 700px at 60% 90%, rgba(255,77,109,.18), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    header{
+      padding: clamp(28px, 5vw, 60px) 18px 24px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      color: var(--muted);
+      letter-spacing:.2px;
+      font-size: 14px;
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height:1.05;
+    }
+    .sub{
+      margin:0 auto;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(16px, 2.3vw, 20px);
+      line-height:1.6;
+    }
+    main{
+      padding: 10px 18px 60px;
+      display:grid;
+      place-items:center;
+    }
+    .grid{
+      width: min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 980px){
+      .grid{
+        grid-template-columns: 1fr .95fr;
+        align-items:start;
+      }
+      .grid .full{ grid-column: 1 / -1; }
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-inner{ padding: 22px; }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px){
+      .two-col{ grid-template-columns: 1.15fr .85fr; }
+    }
+
+    .section-title{
+      margin:0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing:.18em;
+      text-transform: uppercase;
+    }
+    .heart{
+      display:flex; align-items:center; gap:10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      justify-content:center;
+    }
+    .spark{
+      display:inline-block;
+      animation: twinkle 1.4s infinite alternate;
+    }
+    @keyframes twinkle{
+      from{ transform: translateY(0); opacity: .85; }
+      to{ transform: translateY(-2px); opacity: 1; }
+    }
+
+    .quote{
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height:1.7;
+      margin:0;
+      color: var(--text);
+    }
+    .quote span{ color: var(--accent); }
+
+    .heartline{
+      height:1px;
+      background: var(--line);
+      margin: 14px 0;
+    }
+
+    .list{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height:1.8;
+    }
+
+    .photo{
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(600px 200px at 30% 20%, rgba(255,255,255,.12), transparent 60%),
+        linear-gradient(135deg, rgba(255,77,109,.35), rgba(124,92,255,.25));
+      display:grid;
+      place-items:center;
+      color: rgba(255,255,255,.85);
+      position:relative;
+    }
+    .photo .caption{
+      position:absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,.85);
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 8px 10px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .cta{
+      margin-top: 18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 12px;
+      justify-content:center;
+    }
+    button, .btn{
+      appearance:none;
+      border:none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 800;
+      letter-spacing:.2px;
+      transition: transform .12s ease, filter .12s ease, background .12s ease, box-shadow .12s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+    }
+    button:hover, .btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), #ff7a59);
+      color: #13020a;
+      box-shadow: 0 10px 25px rgba(255,77,109,.25);
+    }
+    .btn-secondary{
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    /* Countdown */
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timebox{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .timebox::after{
+      content:"";
+      position:absolute; inset:-40px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.12), transparent 55%);
+      transform: rotate(15deg);
+      pointer-events:none;
+    }
+    .time{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing:.5px;
+    }
+    .label{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+    }
+
+    /* Yes/No animation area */
+    .prompt{
+      margin-top: 10px;
+      color: var(--muted);
+      line-height:1.6;
+    }
+
+    .yes-no-wrap{
+      margin-top: 14px;
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      align-items:center;
+      position:relative;
+      padding-bottom: 6px;
+    }
+
+    #yesBtn{
+      transform-origin:center;
+    }
+    #noBtn{
+      position:relative;
+    }
+
+    .reaction{
+      min-height: 26px;
+      margin-top: 10px;
+      text-align:center;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Confetti-like hearts */
+    .hearts-layer{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:999;
+      overflow:hidden;
+    }
+    .heart-float{
+      position:absolute;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, 0) scale(.9);
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp 1200ms ease-out forwards;
+      filter: drop-shadow(0 10px 25px rgba(255,77,109,.25));
+    }
+    @keyframes floatUp{
+      0% { transform: translate(calc(-50% + var(--dx)), 0) scale(.8); opacity:0; }
+      15% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), -520px) scale(1.25); opacity:0; }
+    }
+
+    /* Little shake for "No" */
+    @keyframes shake {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      20% { transform: translate(-3px, 0) rotate(-2deg); }
+      40% { transform: translate(3px, 0) rotate(2deg); }
+      60% { transform: translate(-2px, 0) rotate(-1deg); }
+      80% { transform: translate(2px, 0) rotate(1deg); }
+    }
+    .shake{ animation: shake 300ms ease-in-out; }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.6);
+      display:none;
+      place-items:center;
+      padding: 18px;
+      z-index: 1000;
+    }
+    .modal[open]{ display:grid; }
+    dialog, .modal-card{
+      border:1px solid var(--line);
+      background: rgba(15,18,35,.92);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      width: min(760px, 100%);
+      overflow:hidden;
+    }
+    .modal-card{ padding: 22px; }
+    .modal h2{ margin:0 0 8px; }
+    .modal p{ color: var(--muted); margin: 0 0 12px; line-height:1.6; }
+
+    footer{
+      padding: 20px 18px 40px;
+      text-align:center;
+      color: rgba(234,240,255,.55);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <header>
+    <div class="badge">From my heart to your forever</div>
+    <h1>Will You Marry Me, <span>[Her Name]</span>?</h1>
+    <p class="sub">
+      Hi love—this is a little website made just for you.
+      Replace the placeholders below, set your proposal date, and press play in your browser. ❤️
+    </p>
+    <div class="heart">💗 <span class="spark">✨</span> <span>[Your Name] + [Her Name]</span></div>
+  </header>
+
+  <main>
+    <section class="grid">
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="section-title">Our story</div>
+          <p class="quote">
+            Every moment with you feels like <span>home</span>.
+            I can’t wait to keep building our life together—laughing, growing, and loving.
+          </p>
+
+          <div class="heartline"></div>
+
+          <div class="section-title">Why I’m asking</div>
+          <ul class="list">
+            <li>Because you make my days brighter.</li>
+            <li>Because you’re my best friend.</li>
+            <li>Because I want our future to be “us” forever.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="section-title">Countdown</div>
+          <div class="prompt">
+            <span style="color:var(--text); font-weight:800;">Proposal time</span>
+            — when the countdown hits zero, the magic begins 💍
+          </div>
+
+          <div class="countdown" aria-label="Countdown timer">
+            <div class="timebox">
+              <div class="time" id="days">--</div>
+              <div class="label">Days</div>
+            </div>
+            <div class="timebox">
+              <div class="time" id="hours">--</div>
+              <div class="label">Hours</div>
+            </div>
+            <div class="timebox">
+              <div class="time" id="minutes">--</div>
+              <div class="label">Minutes</div>
+            </div>
+            <div class="timebox">
+              <div class="time" id="seconds">--</div>
+              <div class="label">Seconds</div>
+            </div>
+          </div>
+
+          <div class="heartline"></div>
+
+          <div class="section-title">A memory</div>
+          <div class="photo">
+            <!-- Optional -->
+            <!-- <img src="your-photo.jpg" alt="Our photo" style="width:100%;height:100%;object-fit:cover;"> -->
+            <div class="caption">Add your favorite picture of us ✨</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card full">
+        <div class="card-inner">
+          <div class="two-col" style="align-items:start;">
+            <div>
+              <div class="section-title">Proposal details</div>
+              <p class="sub" style="margin:0 0 8px;">
+                <b>When:</b> <span>[Date]</span><br/>
+                <b>Where:</b> <span>[Place]</span><br/>
+                <b>What to expect:</b> <span>[Short plan]</span>
+              </p>
+
+              <div class="heartline"></div>
+
+              <div class="section-title">Your choice</div>
+              <div class="prompt" id="promptText">
+                Press <b style="color:var(--text)">Yes</b> if you’re ready for forever. 💗
+              </div>
+
+              <div class="yes-no-wrap" aria-label="Yes or No buttons">
+                <button class="btn btn-primary" id="yesBtn">✅ Yes!</button>
+                <button class="btn btn-secondary" id="noBtn">❌ No</button>
+              </div>
+
+              <div class="reaction" id="reactionText"></div>
+            </div>
+
+            <div>
+              <div class="section-title">Message</div>
+              <div class="card" style="background:rgba(0,0,0,.10); box-shadow:none; border-radius:16px;">
+                <div class="card-inner">
+                  <p style="margin:0; color:var(--muted); line-height:1.7;">
+                    If you say “yes,” I promise to cherish you, support you, and choose you—every day.
+                  </p>
+                  <div class="cta" style="margin-top:16px; justify-content:flex-start;">
+                    <button class="btn btn-secondary" id="openModalBtn">💌 Read the full message</button>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:12px 0 0; color:rgba(234,240,255,.6); font-size:13px;">
+                Tip: Try clicking <b>No</b>—it’s shy 😄
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <dialog id="modal" class="modal" aria-modal="true">
+      <div class="modal-card">
+        <h2>My message to you 💗</h2>
+        <p id="modalText">
+          [Add your custom message here, or keep the default below.]<br/><br/>
+          I love you more than words can hold. If you say “yes,” I promise to cherish you, support you,
+          and choose you—every day. I can’t wait to be your partner, your best friend, and your forever.
+        </p>
+        <div class="cta" style="justify-content:flex-start;">
+          <button class="btn btn-primary" id="closeModal">Close</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer>
+    Made with love for you ❤️
+  </footer>
+
+  <script>
+    /***********************
+     * 1) COUNTDOWN
+     ***********************/
+    // Set this to your proposal date/time in ISO format.
+    // Example: "2026-08-01T19:30:00"
+    // If you want local time, keep it like above (browser will treat it as local time).
+    const PROPOSAL_DATETIME_ISO = "[Proposal DateTime in ISO]";
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function pad2(n){ return String(n).padStart(2,'0'); }
+
+    function updateCountdown(){
+      const target = new Date(PROPOSAL_DATETIME_ISO);
+      const now = new Date();
+      const diff = target - now;
+
+      if (!Number.isFinite(target.getTime())) {
+        // placeholder state if not configured
+        daysEl.textContent = "--";
+        hoursEl.textContent = "--";
+        minutesEl.textContent = "--";
+        secondsEl.textContent = "--";
+        return;
+      }
+
+      if (diff <= 0){
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        // optional: could auto-celebrate
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = String(days);
+      hoursEl.textContent = pad2(hours);
+      minutesEl.textContent = pad2(minutes);
+      secondsEl.textContent = pad2(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /***********************
+     * 2) MODAL
+     ***********************/
+    const modal = document.getElementById('modal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModal = document.getElementById('closeModal');
+
+    function showModal(){
+      // If browser supports dialog, use it.
+      if (typeof modal.showModal === "function") modal.showModal();
+      else modal.setAttribute('open','');
+    }
+
+    function hideModal(){
+      if (typeof modal.close === "function") modal.close();
+      else modal.removeAttribute('open');
+    }
+
+    openModalBtn.addEventListener('click', showModal);
+    closeModal.addEventListener('click', hideModal);
+
+    modal.addEventListener('click', (e) => {
+      // close on backdrop click
+      if (e.target === modal) hideModal();
+    });
+
+    /***********************
+     * 3) YES / NO CUTE ANIMATION
+     ***********************/
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn  = document.getElementById('noBtn');
+    const reactionText = document.getElementById('reactionText');
+    const promptText = document.getElementById('promptText');
+    const heartsLayer = document.getElementById('heartsLayer');
+
+    const noMessages = [
+      "Aww… no? 😢",
+      "Think again please 🥺",
+      "You’re not getting out that easy 😄",
+      "Okay okay… I’ll wait… but you’re coming back 💗",
+      "Just press Yes 😤💍"
+    ];
+    let noCount = 0;
+
+    function rand(min, max){ return Math.random() * (max-min) + min; }
+
+    function spawnHeartBurst(){
+      const count = 18;
+      for (let i=0; i<count; i++){
+        const el = document.createElement('div');
+        el.className = 'heart-float';
+        el.textContent = Math.random() > 0.5 ? '💗' : '✨';
+        el.style.left = (50 + rand(-8,8)) + '%';
+        el.style.setProperty('--dx', rand(-160,160) + 'px');
+        el.style.fontSize = rand(14, 28) + 'px';
+        el.style.animationDelay = rand(0, 180) + 'ms';
+        heartsLayer.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    function setNoButtonLook(){
+      // Make No smaller + more annoying each click
+      const scale = Math.max(0.55, 1 - noCount * 0.08);
+      noBtn.style.transform = `scale(${scale}) rotate(${rand(-6,6)}deg)`;
+      noBtn.classList.add('shake');
+      setTimeout(()=> noBtn.classList.remove('shake'), 320);
+    }
+
+    function moveNoButton(){
+      // Move within its container area
+      const wrap = document.querySelector('.yes-no-wrap');
+      const rect = wrap.getBoundingClientRect();
+
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = rect.width - btnRect.width - 16;
+      const maxY = rect.height - btnRect.height - 16;
+
+      // random shift
+      const x = rand(-maxX/2, maxX/2);
+      const y = rand(-maxY/2, maxY/2);
+
+      // apply translate
+      noBtn.style.position = 'relative';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    function resetNoButton(){
+      noBtn.style.left = '0px';
+      noBtn.style.top = '0px';
+      noBtn.style.transform = 'scale(1)';
+    }
+
+    // No behavior
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      reactionText.textContent = noMessages[Math.min(noMessages.length-1, noCount-1)] || "No? 😭";
+
+      setNoButtonLook();
+      moveNoButton();
+
+      // After many clicks, bring it back but keep teasing
+      if (noCount >= 6){
+        reactionText.textContent = "You finally got stuck… YES it is 💗";
+      }
+    });
+
+    // Yes behavior
+    yesBtn.addEventListener('click', () => {
+      reactionText.textContent = "YAYYYYY!! I love you forever 💍✨";
+      promptText.innerHTML = "Okay… <b style='color:var(--good)'>YES confirmed!</b> I can’t wait. 💗";
+
+      // Celebrate
+      spawnHeartBurst();
+
+      // Lock buttons
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+      yesBtn.style.filter = 'brightness(1.08)';
+      noBtn.style.opacity = '0.6';
+
+      // Subtle extra celebration
+      yesBtn.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+        { duration: 650, easing: 'ease-out' }
+      );
+      resetNoButton();
+    });
+
+    // Accessibility: if user presses Escape, close modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+  </script>
+</body>
+</html>
